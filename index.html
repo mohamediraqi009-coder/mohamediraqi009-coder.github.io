@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنيمي فلات - خلفيات الأنيمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/.../6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary: #8a2be2;
+            --secondary: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #f0f0f0;
+            --text-secondary: #a0a0a0;
+            --accent: #6a11cb;
+        }
+        body {
+            background-color: var(--secondary);
+            color: var(--text-primary);
+            padding-bottom: 70px;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background-color: var(--secondary);
+            z-index: 100;
+            border-bottom: 1px solid #333;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .logo i {
+            color: var(--primary);
+        }
+        .search-bar {
+            background-color: #2c2c2c;
+            border-radius: 20px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 100%;
+            padding: 0 10px;
+            outline: none;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .category-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .category-card:hover {
+            transform: scale(1.03);
+        }
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+        .category-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            font-weight: bold;
+            text-align: center;
+        }
+        .section-title {
+            margin: 25px 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .wallpapers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .wallpaper-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+        }
+        .wallpaper-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .wallpaper-item:hover img {
+            transform: scale(1.05);
+        }
+        .wallpaper-actions {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .wallpaper-item:hover .wallpaper-actions {
+            opacity: 1;
+        }
+        .action-btn {
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            border-top: 1px solid #333;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .nav-item.active {
+            color: var(--primary);
+        }
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        /* --- تعديل مهم: إخفاء الشاشات وإضافة تأثير الانتقال --- */
+        .screen {
+            display: none; /* إخفاء كل الشاشات بشكل افتراضي */
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out; /* تأثير الخفوت */
+        }
+        .screen.active {
+            display: block; /* إظهار الشاشة النشطة فقط */
+            opacity: 1;
+        }
+        .back-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .category-header {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الشاشة الرئيسية -->
+        <div id="home-screen" class="screen">
+            <header>
+                <div class="logo">
+                    <i class="fas fa-dragon"></i>
+                    <span>أنيمي فلات</span>
+                </div>
+            </header>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="ابحث عن أنيمي...">
+            </div>
+            <div class="section-title">
+                <h2>الفئات الشائعة</h2>
+            </div>
+            <div class="categories-grid">
+                <!-- عند الضغط على أي قسم، يتم استدعاء دالة showCategoryScreen مع اسم شاشة القسم -->
+                <div class="category-card" onclick="showCategoryScreen('hunter-screen')">
+                    <img src="../MOHAMED/IMAGE/hxh 1.jpg" alt="Hunter x Hunter">
+                    <div class="category-name">Hunter x Hunter</div>
+                </div>
+                <div class="category-card" onclick="showCategoryScreen('naruto-screen')">
+                    <img src="../MOHAMED/IMAGE/narotu 1.jpg" alt="ناروتو">
+                    <div class="category-name">ناروتو</div>
+                </div>
+
+<div class="category-card" onclick="showCategoryScreen('ATACK-screen')">
+                    <img src="../MOHAMED/IMAGE/atack 4.jpg" alt="ATACK">
+                    <div class="category-name">ATACK ON TITAN</div>
+                </div>
+
+<div class="category-card" onclick="showCategoryScreen('JUJU-screen')">
+                    <img src="../MOHAMED/IMAGE/juju 5.jpg" alt="JUJU">
+                    <div class="category-name">JUJUTSU KAISAN </div>
+                </div>
+
+<div class="category-card" onclick="showCategoryScreen('ONE-screen')">
+                    <img src="../MOHAMED/IMAGE/one pice 3.jpg" alt="ONE">
+                    <div class="category-name">ONE PICE </div>
+                </div>
+
+<div class="category-card" onclick="showCategoryScreen('SOLO-screen')">
+                    <img src="../MOHAMED/IMAGE/solo 5.jpg" alt="SOLO">
+                    <div class="category-name">SOLO LEVILING</div>
+                </div>
+
+                <!-- أضف المزيد من الفئات هنا بنفس الطريقة -->
+            </div>
+        </div>
+        <!-- شاشة قسم Hunter x Hunter -->
+        <div id="hunter-screen" class="screen">
+            <header class="back-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Hunter x Hunter</h2>
+            </header>
+            <div class="category-header">
+                <h2>خلفيات Hunter x Hunter</h2>
+                <p>أفضل الخلفيات عالية الجودة</p>
+            </div>
+            <div class="wallpapers-grid">
+                <!-- هنا تضع صور قسم هنتر -->
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 2.jpg" alt="HxH 1">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 3.jpg" alt="HxH 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 3.jpg" alt="HxH 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 4.jpg" alt="HxH 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 5.jpg" alt="HxH 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/hxh 3.jpg" alt="HxH 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+                 <!-- كرر هذا الجزء لإضافة المزيد من الصور -->
+            </div>
+        </div>
+        <!-- شاشة قسم ناروتو -->
+        <div id="naruto-screen" class="screen">
+            <header class="back-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>ناروتو</h2>
+            </header>
+            <div class="category-header">
+                <h2>خلفيات ناروتو</h2>
+                <p>أفضل الخلفيات عالية الجودة</p>
+            </div>
+            <div class="wallpapers-grid">
+                <!-- هنا تضع صور قسم ناروتو -->
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/itaxi/ITAXI 20.jpg" alt="Naruto 1">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/itaxi/536277507_122185265462298123_1406132942590081714_n.jpg" alt="Naruto 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/itachi 2.jpg" alt="Naruto 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/itaxi/535857263_122185767320298123_1483987758522643947_n.jpg" alt="Naruto 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/itaxi/537451035_122185766432298123_8829433982763261402_n.jpg" alt="Naruto 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE//itaxi/536266945_122185263572298123_4467147139144518636_n.jpg" alt="Naruto 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<!-- /////////////////// -->
+ <div id="-screen" class="screen">
+            <header class="back-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>ATAZCK ON TITAN </h2>
+            </header>
+            <div class="category-header">
+                <h2>خلفيات ATACK ON TITAN </h2>
+                <p>أفضل الخلفيات عالية الجودة</p>
+            </div>
+            <div class="wallpapers-grid">
+                <!-- هنا تضع صور قسم هنتر -->
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/atack 2.jpg" alt="ATACK 1">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/atack 3.jpg" alt="ATACK 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+<!-- /////////////////// -->
+                <div id="JUJU-screen" class="screen">
+            <header class="back-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>JUJUTSU KAISAN </h2>
+            </header>
+            <div class="category-header">
+                <h2>خلفيات JUJUTSU KAISAN </h2>
+                <p>أفضل الخلفيات عالية الجودة</p>
+            </div>
+            <div class="wallpapers-grid">
+                <!-- هنا تضع صور قسم هنتر -->
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/juju 2.jpg" alt="JUJU 1">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/atack 3.jpg" alt="JUJU 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+<!-- /////////////// -->
+
+  <div id="JUJU-screen" class="screen">
+            <header class="back-header">
+                <button class="back-btn" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>JUJUTSU KAISAN </h2>
+            </header>
+            <div class="category-header">
+                <h2>خلفيات JUJUTSU KAISAN </h2>
+                <p>أفضل الخلفيات عالية الجودة</p>
+            </div>
+            <div class="wallpapers-grid">
+                <!-- هنا تضع صور قسم هنتر -->
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/juju 2.jpg" alt="JUJU 1">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+                <div class="wallpaper-item">
+                    <img src="../MOHAMED/IMAGE/atack 3.jpg" alt="JUJU 2">
+                    <div class="wallpaper-actions">
+                        <button class="action-btn"><i class="fas fa-download"></i></button>
+                        <button class="action-btn"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+
+                 <!-- كرر هذا الجزء لإضافة المزيد من الصور -->
+            </div>
+        </div>
+        <!-- يمكنك نسخ ولصق "شاشة قسم" كاملة لإنشاء قسم جديد -->
+    </div>
+    <!-- التنقل السفلي -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showCategoryScreen('home-screen')">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>الإعدادات</span>
+        </div>
+    </div>
+    <script>
+        // دالة لإظهار الشاشة المطلوبة وإخفاء البقية
+        function showCategoryScreen(screenId) {
+            // أولاً، إخفاء كل الشاشات
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            // ثانياً، إظهار الشاشة المحددة
+            const screenToShow = document.getElementById(screenId);
+            if (screenToShow) {
+                screenToShow.classList.add('active');
+            }
+        }
+        // دالة للعودة إلى الشاشة الرئيسية
+        function goBack() {
+            showCategoryScreen('home-screen');
+        }
+        // عند تحميل الصفحة لأول مرة، أظهر الشاشة الرئيسية
+        document.addEventListener('DOMContentLoaded', () => {
+            showCategoryScreen('home-screen');
+        });
+    </script>
+</body>
+</html>
